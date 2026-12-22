@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171316"><title>ROLEPLAY — личный чат</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="login" class="login-screen hidden">
+    <div class="login-card">
+      <div class="mark">R<span>✦</span></div><p class="eyebrow">YOUR PRIVATE WRITING SPACE</p>
+      <h1>С возвращением</h1><p class="muted">Это личное пространство для твоих историй.</p>
+      <form id="loginForm"><input id="password" type="password" placeholder="Пароль доступа" autocomplete="current-password" required><button class="primary wide">Войти в кабинет <span>→</span></button></form>
+      <p id="loginError" class="error"></p>
+    </div>
+  </div>
+  <div id="app" class="shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-icon">R<span>✦</span></div><div><b>ROLEPLAY</b><small>PRIVATE WRITING SPACE</small></div></div>
+      <button id="newChat" class="new-chat"><span>＋</span> Новая ролка</button>
+      <div class="side-label">ТВОИ ИСТОРИИ</div><div id="chatList" class="chat-list"></div>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>Личное пространство</span><button id="logout" title="Выйти">↗</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="mobile-brand">R<span>✦</span> ROLEPLAY</div><div class="top-meta"><span class="live-dot"></span> GROK API <span class="sep">/</span><span id="modelLabel">grok-4.7</span></div><button id="settingsToggle" class="icon-btn" title="Настройки ролки">☷</button></header>
+      <section id="welcome" class="welcome">
+        <div class="welcome-symbol">✦</div><p class="eyebrow">A WORLD OF YOUR OWN</p><h1>Каждая история<br><em>начинается здесь.</em></h1>
+        <p class="welcome-copy">Создай отдельную ролку, добавь свои инструкции и погрузись в историю.</p>
+        <button id="startChat" class="primary">Начать новую историю <span>→</span></button>
+        <div class="welcome-foot"><span>✧</span> Твои миры. Твои правила. Твои истории.</div>
+      </section>
+      <section id="conversation" class="conversation hidden">
+        <div id="messages" class="messages"></div>
+        <div id="typing" class="typing hidden"><i></i><i></i><i></i><span>Grok пишет…</span></div>
+        <div class="composer-wrap"><div class="composer">
+          <textarea id="messageInput" rows="1" placeholder="Напиши свой пост… (Enter — отправить, Shift + Enter — новая строка)"></textarea>
+          <div class="composer-bottom"><span>✧ Пусть история развивается естественно</span><button id="send" class="send-btn" title="Отправить">↑</button></div>
+        </div><div class="fineprint">Ответы генерируются через твой API-ключ Grok. Стоимость зависит от использования API.</div></div>
+      </section>
+    </main>
+    <aside id="settings" class="settings-panel">
+      <div class="settings-head"><div><p class="eyebrow">НАСТРОЙКИ</p><h2>Параметры ролки</h2></div><button id="closeSettings" class="icon-btn">×</button></div>
+      <label>Название истории<input id="titleInput" placeholder="Например, Роман и Ева"></label>
+      <label>Основной промт<textarea id="promptInput" rows="9" placeholder="Вставь сюда свой основной промт для отыгрыша…"></textarea></label>
+      <label>Анкеты и контекст<textarea id="notesInput" rows="9" placeholder="Опиши своего персонажа, персонажей ИИ, фандом, отношения и важные детали…"></textarea></label>
+      <div class="settings-grid"><label>Модель<select id="modelSelect"><option value="grok-4.7">grok-4.7</option></select></label><label>Температура <output id="tempValue">0.9</output><input id="tempInput" type="range" min="0" max="1.5" step="0.1" value="0.9"></label></div>
+      <label>Максимальная длина ответа<select id="lengthSelect"><option value="4000">Средняя</option><option value="6000" selected>Длинная</option><option value="10000">Очень длинная</option><option value="14000">Максимальная</option></select></label>
+      <button id="saveSettings" class="primary wide">Сохранить настройки</button><button id="deleteChat" class="delete-btn">Удалить эту ролку</button>
+      <p class="settings-note">Настройки и переписка сохраняются отдельно для каждой истории.</p>
+    </aside>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body></html>
